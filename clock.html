@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTWB</title>
+    <style>
+        body {
+            min-height: 100vh;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #context {
+            font-family: Helvetica;
+            font-size: 20px;
+            color: rgb(11, 58, 119);
+            display: flex;
+            gap: 50px;
+        }
+
+        .circle-grid 
+
+
+        .numbers {
+            font-family: Helvetica;
+            font-size: 90px;
+            color: rgb(11, 58, 119);
+        }
+
+        #number10 {
+            position: absolute;
+            top: 130px;
+            left: 650px;
+        }
+
+        #number1 {
+            position: absolute;
+            top: 180px;
+            left: 850px;
+        }
+
+        #number9 {
+            position: absolute;
+            top: 180px;
+            left: 450px;
+        }
+
+        #number2 {
+            position: absolute;
+            top: 300px;
+            left: 950px;
+        }
+
+        #number8 {
+            position: absolute;
+            top: 300px;
+            left: 350px;
+        }
+
+        #number3 {
+            position: absolute;
+            top: 480px;
+            left: 950px;
+        }
+
+        #number7 {
+            position: absolute;
+            top: 480px;
+            left: 350px;
+        }
+
+        #number4 {
+            position: absolute;
+            top: 630px;
+            left: 850px;
+        }
+
+        #number6 {
+            position: absolute;
+            top: 630px;
+            left: 450px;
+        }
+
+        #number5 {
+            position: absolute;
+            top: 700px;
+            left: 660px;
+        }
+
+        .numbers div {
+        width: 200px;
+        text-align: center;
+        }
+
+        .active-text {
+        font-size: 20px;
+        width: 200px;
+        }
+
+    </style>
+</head>
+<body>
+    <div id="context">
+        <p>Peter Fischli</p>
+        <p>David Weiss</p>
+        <p>How to Work Better</p>
+    </div>
+
+    <div class="circle-grid">
+    <div class="numbers">
+    <div id ="number1">1</div>
+    <div id="number2">2</div>
+    <div id="number3">3</div>
+    <div id="number4">4</div>
+    <div id="number5">5</div>
+    <div id="number6">6</div>
+    <div id="number7">7</div>
+    <div id="number8">8</div>
+    <div id="number9">9</div>
+    <div id="number10">10</div>
+    </div>
+
+    <script>
+
+    const messages = {
+    1: "Do One Thing at a Time",
+    2: "Know the Problem",
+    3: "Learn to Listen",
+    4: "Learn to Ask Questions",
+    5: "Distinguish Sense from Nonsense",
+    6: "Accept Change as Inevitable",
+    7: "Admit Mistakes",
+    8: "Say it Simple",
+    9: "Be Calm",
+    10: "Smile"
+    };
+
+    let currentNumber = 1;
+    setInterval(function() {
+    for (let i = 1; i <= 10; i++) {
+        const number = document.getElementById("number" + i);
+        number.textContent = i;
+        number.classList.remove("active-text");}
+
+    const selectedNumber = document.getElementById("number" + currentNumber);
+        selectedNumber.textContent = messages[currentNumber];
+        selectedNumber.classList.add("active-text");
+        currentNumber++;
+
+    if (currentNumber > 10) {
+        currentNumber = 1;}}, 1000);
+
+    </script>
+</body>
+</html>
